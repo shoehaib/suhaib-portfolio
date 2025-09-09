@@ -1,0 +1,299 @@
+# Next.js Portfolio — Suhaib Abdullakutty
+
+This canvas contains a **ready-to-deploy Next.js 14 (App Router) portfolio** starter project built with Tailwind CSS and Framer Motion. It’s fast, accessible, and easy to customise.
+
+---
+
+## What’s included (file map)
+
+```
+suhaib-portfolio-next/
+├─ package.json
+├─ next.config.js
+├─ postcss.config.cjs
+├─ tailwind.config.cjs
+├─ public/
+│  └─ resume/Suhaib-Abdullakutty.pdf (placeholder - add your PDF here)
+├─ app/
+│  ├─ layout.tsx
+│  ├─ page.tsx
+│  └─ globals.css
+└─ README.md
+```
+
+---
+
+## Setup & run (locally)
+
+1. Create the project folder and copy files from this canvas.
+2. Install dependencies:
+
+```bash
+npm install
+# or
+pnpm install
+```
+
+3. Run the dev server:
+
+```bash
+npm run dev
+# or
+pnpm dev
+```
+
+4. Open http://localhost:3000
+
+---
+
+## Key files (copy the contents below into the appropriate files in your project)
+
+### package.json
+
+```json
+{
+  "name": "suhaib-portfolio-next",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "framer-motion": "^10.12.16",
+    "lucide-react": "^0.275.0",
+    "next": "^14.3.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^4.5.0"
+  }
+}
+```
+
+---
+
+### next.config.js
+
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+};
+module.exports = nextConfig;
+```
+
+---
+
+### postcss.config.cjs
+
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+```
+
+---
+
+### tailwind.config.cjs
+
+```js
+module.exports = {
+  content: ["./app/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+```
+
+---
+
+### app/globals.css
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+```
+
+---
+
+### app/layout.tsx
+
+```tsx
+import './globals.css'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Suhaib Abdullakutty — Communications Consultant',
+  description: 'Strategic communications consultant, storyteller, and brand builder',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="bg-white text-slate-900 antialiased">{children}</body>
+    </html>
+  )
+}
+```
+
+---
+
+### app/page.tsx
+
+> **Note:** This is the main page — it uses Tailwind and Framer Motion. Replace the copy or add images in `/public` as needed.
+
+```tsx
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { Mail, Linkedin, Download, ExternalLink } from 'lucide-react'
+
+export default function Home() {
+  return (
+    <main className="min-h-screen">
+      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur border-b">
+        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-lg bg-slate-900 text-white grid place-items-center font-semibold">S</div>
+            <div className="font-semibold">Suhaib Abdullakutty</div>
+          </div>
+          <nav className="hidden md:flex items-center gap-4 text-sm">
+            <a href="#about" className="hover:underline">About</a>
+            <a href="#projects" className="hover:underline">Projects</a>
+            <a href="#expertise" className="hover:underline">Expertise</a>
+            <a href="#contact" className="rounded-md bg-slate-900 text-white px-4 py-2">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <section className="mx-auto max-w-6xl px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <h1 className="text-4xl md:text-5xl font-bold">Strategic Communications Consultant
+            <span className="block text-slate-500 text-lg mt-3">Storyteller • Brand Builder • Editor</span>
+          </h1>
+          <p className="mt-6 text-slate-700 max-w-xl">I craft compelling brand narratives that connect stories with measurable impact. 17+ years across tourism, healthcare, government, AI and digital assets.</p>
+          <div className="mt-8 flex gap-3">
+            <a href="#projects" className="inline-flex items-center gap-2 rounded-md bg-slate-900 text-white px-4 py-2">View Work</a>
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-md border px-4 py-2">Contact</a>
+          </div>
+          <div className="mt-6 flex gap-2 text-sm text-slate-600">
+            <span className="px-3 py-1 border rounded-full">Dubai Tourism</span>
+            <span className="px-3 py-1 border rounded-full">Royal Commission for AlUla</span>
+            <span className="px-3 py-1 border rounded-full">Al Jalila Children’s</span>
+          </div>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.05 }}>
+          <div className="rounded-2xl shadow p-6 border">
+            <h3 className="font-semibold mb-3">Quick Stats</h3>
+            <ul className="space-y-2 text-sm text-slate-700">
+              <li>17+ years in communications</li>
+              <li>Led editorial QA across 800+ pages</li>
+              <li>Built content engines for startups & destinations</li>
+            </ul>
+            <div className="mt-4 flex gap-2">
+              <a href="mailto:shoehaib@gmail.com" className="inline-flex items-center gap-2 px-3 py-2 border rounded"> <Mail /> Email</a>
+              <a href="https://www.linkedin.com/in/suhaib-abdullakutty" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 border rounded"> <Linkedin /> LinkedIn</a>
+              <a href="/resume/Suhaib-Abdullakutty.pdf" download className="inline-flex items-center gap-2 px-3 py-2 border rounded"> <Download /> Resume</a>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      <section id="about" className="mx-auto max-w-6xl px-6 py-12">
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="md:col-span-2">
+            <h2 className="text-2xl font-semibold">About</h2>
+            <p className="mt-4 text-slate-700">I help destinations, startups and institutions find—and scale—their voice. My approach blends editorial rigour with strategic clarity: sharp positioning, clear messaging, and consistent delivery across web, social, PR and internal channels.</p>
+          </div>
+          <div>
+            <div className="border rounded p-4">
+              <h3 className="font-semibold">Core Focus</h3>
+              <ul className="mt-3 text-sm text-slate-700 space-y-2">
+                <li>Corporate & Executive Comms</li>
+                <li>Social Media & Content Systems</li>
+                <li>Tone of Voice & Brand Messaging</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="mx-auto max-w-6xl px-6 py-12 border-y">
+        <h2 className="text-2xl font-semibold">Projects & Achievements</h2>
+        <div className="mt-6 grid md:grid-cols-3 gap-6">
+          <article className="border rounded p-4">
+            <h4 className="font-semibold">Aero Smart UAV</h4>
+            <p className="text-sm mt-2">Built a comms launch that generated ~$400k in qualified leads per quarter through targeted digital campaigns.</p>
+          </article>
+
+          <article className="border rounded p-4">
+            <h4 className="font-semibold">Al Jalila Children’s</h4>
+            <p className="text-sm mt-2">Led editorial and digital strategy for the UAE's only children’s specialty hospital—improving discoverability and consistency across channels.</p>
+          </article>
+
+          <article className="border rounded p-4">
+            <h4 className="font-semibold">Dubai Calendar</h4>
+            <p className="text-sm mt-2">Founding digital comms member for Dubai’s official events hub; managed content ops and paid social to grow visitation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="expertise" className="mx-auto max-w-6xl px-6 py-12">
+        <h2 className="text-2xl font-semibold">Expertise</h2>
+        <div className="mt-6 grid md:grid-cols-4 gap-4 text-sm">
+          <div className="border rounded p-4">Corporate Comms<br/><span className="text-slate-500 text-xs">Executive messaging, crisis comms</span></div>
+          <div className="border rounded p-4">Social Media<br/><span className="text-slate-500 text-xs">Strategy, community & paid</span></div>
+          <div className="border rounded p-4">Content Strategy<br/><span className="text-slate-500 text-xs">Editorial systems, mapping</span></div>
+          <div className="border rounded p-4">Brand Voice<br/><span className="text-slate-500 text-xs">Tone & style guides</span></div>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-slate-900 text-white">
+        <div className="mx-auto max-w-6xl px-6 py-12 grid md:grid-cols-2 gap-8">
+          <div>
+            <h2 className="text-2xl font-semibold">Let’s build your narrative</h2>
+            <p className="mt-3 text-slate-300">For consulting, projects or speaking: drop a note.</p>
+            <div className="mt-4 flex gap-2">
+              <a href="mailto:shoehaib@gmail.com" className="inline-flex items-center gap-2 px-3 py-2 bg-white text-slate-900 rounded"> <Mail /> Email</a>
+              <a href="https://www.linkedin.com/in/suhaib-abdullakutty" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 bg-white text-slate-900 rounded"> <Linkedin /> LinkedIn</a>
+            </div>
+          </div>
+
+          <div>
+            <form className="space-y-3 bg-white text-slate-900 p-4 rounded">
+              <input className="w-full rounded p-3 border" placeholder="Your name" required />
+              <input className="w-full rounded p-3 border" placeholder="Email" type="email" required />
+              <textarea className="w-full rounded p-3 border" placeholder="Message" rows={4} required />
+              <button type="submit" className="rounded bg-slate-900 text-white px-4 py-2">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-8 text-center text-sm text-slate-500">© {new Date().getFullYear()} Suhaib Abdullakutty</footer>
+    </main>
+  )
+}
+```
+
+
